@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="495.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AppController">
+   <children>
+      <Label fx:id="lblRespuesta" alignment="CENTER" layoutX="25.0" layoutY="368.0" prefHeight="69.0" prefWidth="149.0" style="-fx-border-color: blue; -fx-font-weight: bold; -fx-background-color: yellow;" text="Holis" textAlignment="JUSTIFY" textFill="#ff1818">
+         <font>
+            <Font name="Bank Gothic Medium BT" size="20.0" />
+         </font></Label>
+      <Label fx:id="lblMsj" alignment="CENTER" layoutX="36.0" layoutY="275.0" prefHeight="47.0" prefWidth="127.0" text="Persona guardada!!" />
+      <RadioButton fx:id="rb1" layoutX="75.0" layoutY="152.0" mnemonicParsing="false" selected="true" text="Masculino">
+         <toggleGroup>
+            <ToggleGroup fx:id="tgSexo" />
+         </toggleGroup></RadioButton>
+      <RadioButton fx:id="rb2" layoutX="75.0" layoutY="180.0" mnemonicParsing="false" text="Femenino" toggleGroup="$tgSexo" />
+      
+      
+      <TableView fx:id="tabla" layoutX="190.0" layoutY="248.0" prefHeight="200.0" prefWidth="356.0">
+        <columns>
+          <TableColumn fx:id="colNombre" prefWidth="75.0" text="Nombre" />
+          <TableColumn fx:id="colDni" prefWidth="75.0" text="DNI" />
+          <TableColumn fx:id="colSexo" prefWidth="75.0" text="Sexo" />
+        </columns>
+      </TableView>
+      <GridPane layoutX="221.0" layoutY="34.0" prefHeight="135.0" prefWidth="279.0">
+        <columnConstraints>
+          <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="153.0" minWidth="10.0" prefWidth="109.0" />
+          <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="91.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <TextField fx:id="txtNumero" promptText="Ingrese su nombre">
+               <GridPane.margin>
+                  <Insets top="1.0" />
+               </GridPane.margin>
+            </TextField>
+            <Button fx:id="btnAceptar" mnemonicParsing="false" onAction="#guardar" prefHeight="25.0" prefWidth="72.0" text="Guardar" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="txtDni" promptText="Ej. 1234567890" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets top="1.0" />
+               </GridPane.margin>
+            </TextField>
+            <Button mnemonicParsing="false" onAction="#setearOtraLista" text="Llenar" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <Button layoutX="388.0" layoutY="185.0" mnemonicParsing="false" onAction="#actualizarDni" prefHeight="25.0" prefWidth="95.0" text="Cambiar DNI" />
+      <Button layoutX="233.0" layoutY="185.0" mnemonicParsing="false" onAction="#eliminarPersona" prefHeight="25.0" prefWidth="127.0" text="Eliminar Persona" />
+      
+      
+   </children>
+</AnchorPane>
